@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ixigo clone flight page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background-color: white;
+            color: black;
+        }
+
+        .top-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background-color: white;
+            border-bottom: 1px solid white;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            background-color: #ec5b24;
+            padding: 5px 12px;
+            border-radius: 6px;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .top-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .top-nav-right a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-nav-right a img, .top-nav-right a span.icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 18px;
+            font-size: 12px;
+        }
+
+        .profile-btn {
+            background-color: #eaf3ff;
+            color: #1a73e8 !important;
+            padding: 6px 12px;
+            border-radius: 20px;
+            gap: 5px;
+        }
+
+        .profile-btn .icon {
+            background-color: #1a73e8 !important;
+            color: white;
+        }
+
+        .sub-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-categories {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-category {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 700;
+            font-size: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-category img {
+            width: 34px;
+            height: 34px;
+        }
+
+        .nav-category.active {
+            color: #111;
+            border-bottom: 3px solid #ec5b24;
+        }
+
+        .sub-nav-text {
+            font-size: 16px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        /* Main Content Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .search-widget {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .trip-types {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .trip-pills {
+            display: flex;
+            gap: 10px;
+        }
+
+        .pill {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            color: #666;
+        }
+
+        .pill.active {
+            border: 1px solid #1a73e8;
+            color: #1a73e8;
+            background-color: #f0f6ff;
+        }
+
+        .search-row {
+            display: flex;
+            align-items: stretch;
+            height: 60px;
+            gap: 2px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            background-color: #f6f6f6;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .input-box.from-to {
+            flex: 2;
+        }
+
+        .input-box.date {
+            flex: 1.5;
+        }
+
+        .input-box.travellers {
+            flex: 2;
+        }
+
+        .input-box:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        .label {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .val {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            margin-top: 2px;
+        }
+
+        .val.placeholder {
+            color: #999;
+            font-weight: 400;
+        }
+
+        .search-btn {
+            background-color: #f68820;
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            flex: 1.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .special-fares {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .special-fares strong {
+            color: #444;
+        }
+        
+        .special-fares span {
+            color: #777;
+        }
+
+        .fare-badge {
+            padding: 4px 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+        }
+        .free-cancellation {
+            background-color: #f8faff;
+            border-radius: 8px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .free-cancellation input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .free-cancellation strong {
+            color: #222;
+            font-size: 14px;
+        }
+
+        .free-cancel-list {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .free-cancel-list li {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .do-more-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .do-more-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .do-more-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background-color: #eee;
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eaeaea;
+        }
+
+        .icon-circle img {
+            width: 24px;
+            height: 24px;
+        }
+        .offers-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 6px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .chip.active {
+            background-color: #1a73e8;
+            color: white;
+            border-color: #1a73e8;
+        }
+
+        .view-all {
+            color: #ec5b24;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .offer-card {
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: transparent !important;
+        }
+        
+        .offer-card img.bg {
+            width: 100%;
+            height: 150px;
+            
+            border-radius: 12px;
+            object-fit: cover;
+
+        }
+        
+        body {
+            font-size: 16px;
+        }
+
+        .logo {
+            font-size: 28px;
+            padding: 8px 16px;
+        }
+        
+        .top-nav-right a {
+            font-size: 16px;
+        }
+        
+        .top-nav-right a img, .top-nav-right a span.icon {
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
+            font-size: 14px;
+        }
+
+        .nav-category {
+            font-size: 20px;
+        }
+        
+        .nav-category img {
+            width: 34px;
+            height: 34px;
+        }
+        
+        .sub-nav-text {
+            font-size: 16px;
+        }
+
+        .pill {
+            font-size: 16px;
+            padding: 10px 20px;
+        }
+        
+        .search-row {
+            height: 75px;
+        }
+        
+        .label {
+            font-size: 13px;
+        }
+        
+        .val {
+            font-size: 20px;
+            margin-top: 4px;
+        }
+        
+        .search-btn {
+            font-size: 22px;
+        }
+        
+        .special-fares {
+            font-size: 15px;
+        }
+        
+        .fare-badge {
+            font-size: 14px;
+            padding: 6px 14px;
+        }
+        
+        .free-cancellation {
+            font-size: 15px;
+            padding: 16px 20px;
+        }
+        
+        .free-cancellation{
+            font-size: 16px;
+        }
+
+        .section-title {
+            font-size: 24px;
+        }
+        
+        .do-more-item {
+            font-size: 15px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-circle svg, .icon-circle span {
+            width: 38px;
+            height: 38px;
+            font-size: 32px !important;
+        }
+
+        .chip {
+            font-size: 15px;
+            padding: 8px 18px;
+        }
+        
+        .view-all {
+            font-size: 16px;
+        }
+        .book-with-ixigo {
+            margin-bottom: 50px;
+            margin-top: 20px;
+        }
+        
+        .book-with-ixigo h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .book-with-ixigo .images {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .book-with-ixigo .images img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 12px;
+            object-fit: contain;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-navbar">
+        <div class="logo">ixigo</div>
+        <div class="top-nav-right">
+            <a href="#"><span class="icon">%</span> Offers</a>
+            <a href="#"><span class="icon">🎧</span> Customer Service</a>
+            <a href="#" class="profile-btn"><span class="icon">👤</span> Log in/Sign up</a>
+        </div>
+    </div>
+
+    <div class="sub-navbar">
+        <div class="nav-categories">
+            <a href="#" class="nav-category active">
+                <img src="https://images.ixigo.com/image/upload/Header/2af43f961dddc6cfb02254712f0df058-rbzyb.webp" alt="Flights">
+                Flights
+            </a>
+            <a href="#" class="nav-category">
+                <img src="https://images.ixigo.com/image/upload/Header/2fa9ebf005adc1ed6473d6229aedfaa5-dwtqq.webp" alt="Hotels">
+                Hotels
+            </a>
+            <a href="#" class="nav-category">
+                <img src="https://images.ixigo.com/image/upload/Header/d2db102bf758f425496336d908a598b8-dttji.webp" alt="Trains">
+                Trains
+            </a>
+            <a href="#" class="nav-category">
+                <img src="https://images.ixigo.com/image/upload/Header/23928375e30875ccd2ba5613aae81763-qqyww.webp" alt="Buses">
+                Buses
+            </a>
+        </div>
+        <div class="sub-nav-text">Book International and Domestic Flights</div>
+    </div>
+
+    <div class="main-container">
+        <div class="search-widget">
+            <div class="trip-types">
+                <div class="trip-pills">
+                    <div class="pill active">One Way</div>
+                    <div class="pill">Round Trip</div>
+                </div>
+                <div style="font-size: 13px; color: #1a73e8; font-weight: 600;">Best Flight Offers</div>
+            </div>
+
+            <div class="search-row">
+                <div class="input-box from-to">
+                    <div class="label">
+                        <input type="text"placeholder="From"></div>
+                </div>
+                <div class="input-box from-to">
+                    <div class="label">
+                        <input type="text" placeholder="To">
+                        </div>
+                </div>
+                <div class="input-box date">
+                    <div class="label">
+                        <input type="date" placeholder="Departure">
+                    </div>
+                </div>
+                <div class="input-box date">
+                    <div class="label">
+                        <input type="date" placeholder="Return">
+                    </div>
+                </div>
+                <div class="input-box travellers">
+                    <div class="label">
+                        <p>Traveller and Class</p>
+                        <h3><b>1 Traveller,Economy</b></h3>
+                    </div>
+                </div>
+                <button class="search-btn">Search ></button>
+            </div>
+
+
+            <!-- <div class="search-row">
+    <div class="input-box from-to">
+        <input type="text" placeholder="From">
+    </div>
+
+    <div class="input-box from-to">
+        <input type="text" placeholder="To">
+    </div>
+
+    <div class="input-box date">
+        <input type="date" placeholder="Departure">
+    </div>
+
+    <div class="input-box date">
+        <input type="date" placeholder="Return">
+    </div>
+
+    <div class="input-box travellers">
+        <input type="text" placeholder="Travellers & Class">
+    </div>
+
+    <button class="search-btn">Search ></button>
+</div> -->
+            <div class="special-fares">
+                <strong>Special Fares</strong> <span>(Optional) :</span>
+                <div class="fare-badge">Student</div>
+                <div class="fare-badge">Senior Citizen</div>
+                <div class="fare-badge">Armed Forces</div>
+            </div>
+
+            <div class="free-cancellation">
+                <input type="checkbox">
+                <strong>Always opt for Free Cancellation</strong>
+                <ul class="free-cancel-list">
+                    <li>• ₹0 cancellation fee</li>
+                    <li>• No-questions-asked instant refunds</li>
+                    <li>• Priority customer service</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">Do More With ixigo</h2>
+        <div class="do-more-box">
+            <div class="do-more-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 50 50" width="30" height="30"><path d="M20.9141 38.9555C21.6456 40.3348 23.0827 41.2146 24.6584 41.2468C24.7712 41.2468 24.8872 41.25 25 41.25H25.029C25.4414 41.25 25.8281 41.2339 26.2083 41.2017C34.6604 40.5797 41.2661 33.4481 41.25 24.9694C41.2339 16.0266 33.9418 8.75 25 8.75H24.9678C20.724 8.75967 16.7123 10.3968 13.6672 13.3648C10.6286 16.3264 8.88534 20.2837 8.75967 24.5086C8.75322 24.6826 8.75 24.8566 8.75 25.0306C8.75 25.1208 8.75 25.2079 8.75 25.2981C8.75 25.3303 8.75 25.3625 8.75 25.398C8.76611 25.7879 9.08512 26.0909 9.48146 26.0909H9.63291C9.84235 26.0909 10.0325 26.0103 10.1743 25.862C10.3128 25.7138 10.3837 25.5172 10.374 25.311C10.2967 21.5276 11.6823 17.9022 14.2698 15.0889C16.8798 12.2562 20.4147 10.5869 24.2266 10.3903C24.4844 10.3774 24.7422 10.371 25 10.371C33.0493 10.371 39.6131 16.9225 39.6292 24.9726C39.6356 28.872 38.1211 32.5457 35.3596 35.3172C32.5981 38.0886 28.9312 39.6194 25.029 39.6258H25.0129C23.6756 39.6258 22.5027 38.7976 22.0806 37.5633C21.9356 37.1412 21.855 36.6868 21.8389 36.2098C21.797 34.9885 22.2256 33.78 23.0441 32.8068L24.449 31.1439L24.5166 31.0633L24.5553 31.1632L25.6992 34.0056L26.6498 36.3774L28.4575 34.5663L29.9333 33.0839L30.5391 32.4748L30.4038 31.6273L29.421 25.4818L29.4145 25.4496L29.4371 25.427L33.3844 21.4632C33.7646 21.0861 34.0224 20.6028 34.1287 20.071L34.3446 18.9818C34.4671 18.3727 34.3092 17.7507 33.9128 17.2674C33.5197 16.7904 32.9397 16.5165 32.321 16.5165H30.9387C30.2684 16.5197 29.6272 16.7743 29.1342 17.2351L24.9065 21.1764L24.8808 21.1989L24.8485 21.1925L18.7101 19.9131L17.6564 19.694L17.0152 20.5544L15.9067 22.0336L14.6629 23.6997L16.5447 24.5762L19.5157 25.9523L19.6123 25.9974L19.5285 26.0618L16.9185 28.1211L16.9024 28.134C16.7799 28.2274 16.7058 28.3692 16.6929 28.5207C16.68 28.6689 16.7284 28.8107 16.8315 28.9203L17.2085 29.3296C17.3116 29.4391 17.4566 29.5036 17.6048 29.5036C17.7208 29.5036 17.8304 29.4649 17.9206 29.394L22.6864 25.6332L17.2311 23.097L17.1602 23.0648L17.2085 23.0004L18.317 21.5212L18.3427 21.489L18.3814 21.4986L25.0419 22.8876C25.0934 22.8972 25.1353 22.9037 25.1772 22.9037C25.3415 22.9037 25.5027 22.8392 25.6251 22.7264L30.2426 18.421C30.4328 18.2438 30.6873 18.1439 30.9451 18.1439H32.3242C32.4564 18.1439 32.582 18.1987 32.6658 18.3018C32.7496 18.4049 32.785 18.5371 32.7592 18.6692L32.5434 19.7584C32.4982 19.9743 32.3951 20.1677 32.2405 20.3256L27.9194 24.6665C27.7744 24.8115 27.7099 25.0145 27.7422 25.2207L28.8152 31.9238L27.3136 33.4255L27.2459 33.4932L27.2105 33.403L25.0193 27.96L21.8099 31.7659C20.7337 33.0452 20.1698 34.6469 20.2246 36.2711C20.2568 37.2282 20.4888 38.1241 20.9109 38.9362L20.9238 38.9587L20.9141 38.9555Z" fill="#1a73e8"></path></svg>
+                </div>
+                <span>Flight<br>Tracker</span>
+
+            </div>
+            <div class="do-more-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 160 160" width="30" height="30"><path fill-rule="evenodd" clip-rule="evenodd" d="M133.5 56C133.5 47.1634 126.337 40 117.5 40L43.5 40C34.6634 40 27.5 47.1634 27.5 56L27.5 104C27.5 112.837 34.6634 120 43.5 120H117.5C126.337 120 133.5 112.837 133.5 104V56ZM128.5 72.9072V59.8326H32.5L32.5 72.9072H128.5ZM128.5 77.9072H32.5L32.5 104C32.5 110.075 37.4249 115 43.5 115H117.5C123.575 115 128.5 110.075 128.5 104V77.9072ZM117.5 45C123.181 45 127.856 49.3063 128.439 54.8326H32.5612C33.1441 49.3063 37.8192 45 43.5 45L117.5 45Z" fill="#1a73e8"></path></svg>
+                </div>
+                <span>Credit Card</span>
+            </div>
+            <div class="do-more-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 150 150" width="30" height="30"><path fill-rule="evenodd" clip-rule="evenodd" d="M100.945 37C109.781 37 116.945 44.1634 116.945 53V119C116.945 127.837 109.781 135 100.945 135H46.9448C38.1083 135 30.9448 127.837 30.9448 119L30.9448 53C30.9448 44.1634 38.1083 37 46.9448 37L100.945 37ZM111.945 53V119C111.945 125.075 107.02 130 100.945 130H46.9448C40.8697 130 35.9448 125.075 35.9448 119L35.9448 53C35.9448 46.9249 40.8697 42 46.9448 42L100.945 42C107.02 42 111.945 46.9249 111.945 53Z" fill="#1a73e8"></path></svg>
+                </div>
+                <span>Book Visa</span>
+            </div>
+            <div class="do-more-item">
+                <div class="icon-circle">
+                    <span style="font-size: 24px;"></span>
+                </div>
+                <span>Group<br>Booking</span>
+            </div>
+            <div class="do-more-item">
+                <div class="icon-circle">
+                    <span style="font-size: 24px;"></span>
+                </div>
+                <span>Plan</span>
+            </div>
+            <div class="do-more-item">
+                <div class="icon-circle">
+                    <span style="font-size: 24px;"></span>
+                </div>
+                <span>Fare Alerts</span>
+            </div>
+        </div>
+
+        <div class="offers-header">
+            <h2 class="section-title" style="margin-bottom: 0;">Offers For You</h2>
+            <div class="filter-chips">
+                <div class="chip active">Flights</div>
+                <div class="chip">Hotels</div>
+                <div class="chip">Bank Offers</div>
+                <div class="chip">Trains</div>
+                <a href="#" class="view-all">View All ></a>
+            </div>
+        </div>
+
+        <div class="offers-grid">
+            <div class="offer-card" style="background-color: #f7eed8;">
+                <img class="bg" src="be6507053bff903377da6405c4e08090-mnscc.webp" alt="">
+            </div>
+            <div class="offer-card" style="background-color: #f7eed8;">
+                <img class="bg" src="c3db54db3925ea769f251de55321e55c-tdjol.webp" alt="">
+            </div>
+            <div class="offer-card" style="background-color: #f7eed8;">
+                <img class="bg" src="16def27f84aa18673c478b41a0eaa48a-ugpme.webp" alt="">
+            </div>
+            <div class="offer-card" style="background-color: #f7eed8;">
+                <img class="bg" src="5657aace032aa4ac478a250ced40d581-hwejv.webp" alt="">
+            </div>
+        </div>
+
+        <div class="book-with-ixigo">
+            <h2>Why Book With ixigo?</h2>
+            <div class="images">
+                <img src="https://images.ixigo.com/image/upload/why-ixigo/5390cf1e5644eced244bb1a8006bd040-syxpz.png" alt="">
+                <img src="https://images.ixigo.com/image/upload/U1/5eb0ea3b89312296311d8167b295386d-uvpsi.png" alt="">
+                <img src="https://images.ixigo.com/image/upload/why-ixigo/a18ed159795638a89940bf7bfbf7a029-buxfd.png" alt="">
+                <img src="https://images.ixigo.com/image/upload/why-ixigo/6f088102ee84ca42818880b0e7a53013-qeinq.png" alt="">
+                <img src="https://images.ixigo.com/image/upload/pricelock/d1565dea96f72fecbdf523c182584b1f-oifwt.png" alt="">
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
